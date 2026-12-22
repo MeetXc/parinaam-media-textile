@@ -280,6 +280,12 @@ button {
   align-items: center;
 }
 
+.hero-grid > *,
+.about-grid > *,
+.contact-grid > * {
+  min-width: 0;
+}
+
 .hero-pill {
   display: inline-flex;
   align-items: center;
@@ -887,11 +893,14 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 20px;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 15px 18px;
   border-radius: 14px;
   background: var(--card);
   border: 1px solid var(--border);
   transition: border-color var(--ease);
+  max-width: 100%;
 }
 
 .d-link:hover {
@@ -1199,8 +1208,61 @@ button {
 }
 
 @media (max-width: 760px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
   .nav-right .btn {
     display: none;
+  }
+
+  .hero {
+    padding: 108px 0 64px;
+  }
+
+  .hero-pill {
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    padding: 7px 12px;
+    max-width: 100%;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 8.2vw, 2.55rem);
+    line-height: 1.06;
+    word-break: break-word;
+  }
+
+  .hero-desc {
+    font-size: 0.96rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .hero-stats {
+    gap: 12px;
+  }
+
+  .h-stat strong {
+    font-size: 1.35rem;
+  }
+
+  .h-stat span {
+    font-size: 0.72rem;
+  }
+
+  .phone-frame {
+    max-width: 310px;
+  }
+
+  .section {
+    padding: 72px 0;
   }
 
   .reels-grid {
@@ -1208,9 +1270,28 @@ button {
     gap: 12px;
   }
 
+  .reel-metric {
+    display: none;
+  }
+
+  .reel-play-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+
+  .reel-footer h3 {
+    font-size: 0.82rem;
+  }
+
   .about-cards,
   .c-row {
     grid-template-columns: 1fr;
+  }
+
+  .contact-card,
+  .cmp-card {
+    padding: 24px 18px;
   }
 
   .modal-nav {
