@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parinaam Media — AI Shoots, Viral Reels &amp; Growth for Textile Brands</title>
+  <meta name="description" content="Parinaam Media turns textile businesses into unforgettable brands with AI shoots, viral reels, branding, and performance ads." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sleek Pure Black Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Parinaam Media">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="16" fill="url(#pmCyan)"/>
+            <path d="M18 15H39.5C45.3 15 49 18.8 49 24.5V28.5C49 34.4 44.6 38.5 38.5 38.5H34V26.5H18V15Z" fill="#FFFFFF"/>
+            <path d="M18 33.5L29.5 24.5V43.5L18 51.5V33.5Z" fill="#FFFFFF"/>
+            <defs>
+              <linearGradient id="pmCyan" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00C2FF"/>
+                <stop offset="1" stop-color="#008FE8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>PARINAAM MEDIA</strong>
+          <small>TEXTILE &amp; AI CREATIVE AGENCY</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Our Reels</a>
+        <a href="#about">About Us</a>
+        <a href="#why-ai">Why AI?</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="https://www.instagram.com/parinaammedia/" target="_blank" rel="noopener noreferrer" class="ig-badge">@parinaammedia</a>
+        <a href="#contact" class="btn btn-cyan btn-sm">Work With Us</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#work">Our Reels</a>
+      <a href="#about">About Us</a>
+      <a href="#why-ai">Why AI?</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.instagram.com/parinaammedia/" target="_blank" rel="noopener noreferrer">@parinaammedia on Instagram</a>
+      <a href="#contact" class="btn btn-cyan">Work With Us</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Scroll-Stopping Black Hero with Live Playing Reel -->
+    <section class="hero">
+      <div class="hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="live-dot"></span>
+            <span>PARINAAM MEDIA · TEXTILE BRANDING &amp; AI REELS</span>
+          </div>
+
+          <h1 class="hero-title">
+            WE TURN TEXTILE<br />
+            BUSINESSES INTO<br />
+            <span class="cyan-grad">VIRAL BRANDS.</span>
+          </h1>
+
+          <p class="hero-desc">
+            Stop spending ₹2 Lakhs on traditional studio shoots. We combine <strong>AI Fashion Shoots</strong>, <strong>Scroll-Stopping Reels</strong>, and <strong>Performance Ads</strong> so your textile brand grabs attention the very first second.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-cyan btn-lg">Watch Our Reels ↓</a>
+            <a href="#contact" class="btn btn-outline btn-lg">Book Free Audit</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="h-stat">
+              <strong>90%</strong>
+              <span>Shoot Cost Saved with AI</span>
+            </div>
+            <div class="h-stat">
+              <strong>48 Hrs</strong>
+              <span>Reel &amp; AI Lookbook Delivery</span>
+            </div>
+            <div class="h-stat">
+              <strong>100%</strong>
+              <span>Result-Driven Execution</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Auto-Playing 9:16 Hero Showreel Phone -->
+        <div class="hero-stage">
+          <div class="phone-frame">
+            <div class="phone-top-bar">
+              <span class="phone-tag"><i class="rec-dot"></i> SHOWREEL</span>
+              <button type="button" class="sound-btn" id="heroSoundBtn" aria-label="Toggle Sound">🔇 Sound Off</button>
+            </div>
+
+            <video
+              id="heroVideo"
+              class="phone-video"
+              src="reels/Video-5017.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            ></video>
+
+            <div class="phone-bottom-bar">
+              <div>
+                <span class="p-handle">@parinaammedia</span>
+                <p class="p-caption">Scroll-stopping reels &amp; AI visuals built for brands.</p>
+              </div>
+              <a href="#work" class="p-cta">All Reels →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Electric Cyan Marquee -->
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>AI TEXTILE SHOOTS</span><i>✦</i>
+        <span>VIRAL REELS</span><i>✦</i>
+        <span>SOCIAL MEDIA MANAGEMENT</span><i>✦</i>
+        <span>BRANDING</span><i>✦</i>
+        <span>PERFORMANCE ADS</span><i>✦</i>
+        <span>ZERO STUDIO COST</span><i>✦</i>
+        <span>WE TURN BUSINESSES INTO BRANDS</span><i>✦</i>
+        <span>AI TEXTILE SHOOTS</span><i>✦</i>
+        <span>VIRAL REELS</span><i>✦</i>
+        <span>SOCIAL MEDIA MANAGEMENT</span><i>✦</i>
+        <span>BRANDING</span><i>✦</i>
+        <span>PERFORMANCE ADS</span><i>✦</i>
+        <span>ZERO STUDIO COST</span><i>✦</i>
+        <span>WE TURN BUSINESSES INTO BRANDS</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- OUR WORK: 10–20 WORKING VERTICAL REELS GALLERY -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="sec-head-row">
+          <div>
+            <span class="sec-kicker">OUR WORK · LIVE REELS PORTFOLIO</span>
+            <h2 class="sec-title">Watch Our Reels.<br /><span class="cyan-text">Judge Us By Results.</span></h2>
+          </div>
+
+          <div class="reel-filters" id="reelFilters" role="tablist" aria-label="Filter Reels">
+            <button class="f-tab active" data-cat="all" role="tab" aria-selected="true">All Reels (14)</button>
+            <button class="f-tab" data-cat="campaign" role="tab" aria-selected="false">AI Campaigns</button>
+            <button class="f-tab" data-cat="lookbook" role="tab" aria-selected="false">AI Lookbooks</button>
+            <button class="f-tab" data-cat="motion" role="tab" aria-selected="false">Drape &amp; Motion</button>
+            <button class="f-tab" data-cat="ads" role="tab" aria-selected="false">Ad Creatives</button>
+          </div>
+        </div>
+
+        <p class="reels-hint">Hover any reel to preview · Click to watch full screen with sound</p>
+
+        <!-- Dynamically populated from reels-data.js (supports 10–20+ reels) -->
+        <div class="reels-grid" id="reelsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT US: Who Is Parinaam Media? -->
+    <section class="section section-elevated" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-left">
+            <span class="sec-kicker">ABOUT PARINAAM MEDIA</span>
+            <h2 class="sec-title">Not Your Typical<br /><span class="red-pill">Marketing</span> Agency.</h2>
+            <p class="about-lead">
+              We are <strong>Parinaam Media</strong> — a result-driven creative agency built to turn textile mills, saree houses, wholesalers, and D2C clothing labels into recognizable, high-demand brands.
+            </p>
+            <p class="about-body">
+              Most textile businesses have amazing fabrics, prints, and quality — yet look invisible online because they rely on boring catalog photos or outdated agencies. We fix that with high-retention reels, AI-powered lookbooks, bold brand identity, and performance ads that actually bring wholesale &amp; retail buyers.
+            </p>
+            <div class="about-badges">
+              <span>Social Media</span>
+              <span>AI Shoots</span>
+              <span>Branding</span>
+              <span>Performance Ads</span>
+              <span>Video Editing</span>
+            </div>
+          </div>
+
+          <div class="about-cards">
+            <article class="pillar-card">
+              <span class="p-num">01</span>
+              <h3>AI Fashion &amp; Fabric Shoots</h3>
+              <p>Turn raw phone photos of your sarees, kurtis, or fabrics into studio-grade model lookbooks &amp; video reels in 48 hours.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="p-num">02</span>
+              <h3>Viral Reels &amp; Content Engine</h3>
+              <p>Hook-first scripting, fast-paced editing, and trend-native storytelling designed to stop the scroll and build brand recall.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="p-num">03</span>
+              <h3>Complete Textile Branding</h3>
+              <p>From logos, woven labels, and shade cards to cohesive Instagram grid aesthetics that let you charge premium prices.</p>
+            </article>
+            <article class="pillar-card">
+              <span class="p-num">04</span>
+              <h3>Meta &amp; Google Performance Ads</h3>
+              <p>Targeted B2B buyer lead-gen and D2C sales funnels backed by rapid AI creative testing so every rupee prints ROI.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY DO A SHOOT WHEN AI CAN DO IT ALL? -->
+    <section class="section" id="why-ai">
+      <div class="container">
+        <div class="sec-head-center">
+          <span class="sec-kicker">WHY PAY LAKHS FOR SHOOTS?</span>
+          <h2 class="sec-title">Why Do a Studio Shoot<br />When <span class="cyan-text">AI Can Do It All?</span></h2>
+          <p class="sec-sub">Save up to 90% of your shoot budget and launch new textile collections every single week.</p>
+        </div>
+
+        <div class="ai-compare">
+          <div class="cmp-card cmp-old">
+            <span class="cmp-tag tag-red">OLD PHYSICAL SHOOT</span>
+            <h3>₹1.5L – ₹3L Per Collection</h3>
+            <ul>
+              <li>Pay models, studio rent, photographer, makeup &amp; travel every season</li>
+              <li>Wait 15–20 days just to get 20–30 edited photos</li>
+              <li>Stuck with 1 plain studio wall — outdoor shoots double the cost</li>
+              <li>Have to reshoot all over again when ad creatives stop working</li>
+            </ul>
+          </div>
+
+          <div class="cmp-card cmp-new">
+            <span class="cmp-tag tag-cyan">PARINAAM AI ENGINE</span>
+            <h3>1/10th Cost · 48-Hour Delivery</h3>
+            <ul>
+              <li>Send simple phone photos of your saree, kurta, or fabric roll on WhatsApp</li>
+              <li>Get ultra-real AI model lookbooks + walking drape reels in 48 hours</li>
+              <li>Shoot in Udaipur palaces, Milan runways, or luxury studios — zero travel</li>
+              <li>100% exact print, zari, border &amp; fabric color preserved</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / FREE AUDIT CTA -->
+    <section class="section section-elevated" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-left">
+          <span class="sec-kicker">LET’S GROW YOUR TEXTILE BRAND</span>
+          <h2 class="sec-title">Ready To Stop The Scroll<br />&amp; <span class="cyan-text">Scale Orders?</span></h2>
+          <p class="about-body">
+            Drop your details below or DM us directly on Instagram. Send us 1 fabric photo and we’ll show you what Parinaam Media can build for your brand.
+          </p>
+
+          <div class="direct-links">
+            <a href="https://www.instagram.com/parinaammedia/" target="_blank" rel="noopener noreferrer" class="d-link">
+              <strong>Instagram DM</strong>
+              <span>@parinaammedia ↗</span>
+            </a>
+            <a href="https://www.threads.com/@parinaammedia" target="_blank" rel="noopener noreferrer" class="d-link">
+              <strong>Threads</strong>
+              <span>threads.com/@parinaammedia ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form id="contactForm" novalidate>
+            <div class="c-row">
+              <div class="c-field">
+                <label for="fName">Your Name</label>
+                <input type="text" id="fName" placeholder="e.g., Rahul Shah" required />
+              </div>
+              <div class="c-field">
+                <label for="fBrand">Brand / Mill Name</label>
+                <input type="text" id="fBrand" placeholder="e.g., Laxmi Silk Mills" required />
+              </div>
+            </div>
+
+            <div class="c-row">
+              <div class="c-field">
+                <label for="fPhone">WhatsApp Number</label>
+                <input type="text" id="fPhone" placeholder="+91 98XXX XXXXX" required />
+              </div>
+              <div class="c-field">
+                <label for="fType">Business Type</label>
+                <input type="text" id="fType" placeholder="Saree / Mill / Kurti / D2C" />
+              </div>
+            </div>
+
+            <div class="c-field">
+              <label>What do you need?</label>
+              <div class="need-chips" id="needChips">
+                <button type="button" class="n-chip active" data-val="AI Shoots & Lookbooks">AI Shoots</button>
+                <button type="button" class="n-chip" data-val="Monthly Viral Reels">Monthly Reels</button>
+                <button type="button" class="n-chip" data-val="Meta & Performance Ads">Meta Ads</button>
+                <button type="button" class="n-chip" data-val="Full Social Media & Branding">Full Agency</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-cyan btn-lg btn-full">Send Inquiry &amp; Get Free AI Demo →</button>
+          </form>
+
+          <div class="form-done" id="formDone" hidden>
+            <div class="done-icon">✓</div>
+            <h3>Inquiry Ready!</h3>
+            <p id="doneMsg"></p>
+            <div class="done-actions">
+              <button type="button" class="btn btn-cyan" id="copyBtn">Copy Brief for IG DM</button>
+              <a href="https://www.instagram.com/parinaammedia/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open @parinaammedia ↗</a>
+            </div>
+            <button type="button" class="reset-btn" id="resetBtn">Edit details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Black Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PARINAAM MEDIA</strong>
+        <span>We turn businesses into brands · Social Media | AI Shoots | Branding | Ads</span>
+      </div>
+      <div class="footer-right">
+        <span>© <span id="year"></span> Parinaam Media</span>
+        <a href="https://www.instagram.com/parinaammedia/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.threads.com/@parinaammedia" target="_blank" rel="noopener noreferrer">Threads</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Cinema Reel Lightbox Modal -->
+  <div class="reel-modal" id="reelModal" hidden aria-modal="true" role="dialog" aria-label="Reel Video Player">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-shell">
+      <button type="button" class="modal-nav modal-prev" id="modalPrev" aria-label="Previous Reel">‹</button>
+
+      <div class="modal-player">
+        <div class="modal-top">
+          <div>
+            <span class="modal-tag" id="modalTag">REEL</span>
+            <strong id="modalTitle">Reel Title</strong>
+          </div>
+          <div class="modal-controls">
+            <button type="button" class="m-btn" id="modalMuteBtn">🔊 Sound On</button>
+            <button type="button" class="m-btn m-close" id="modalCloseBtn" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <video id="modalVideo" class="modal-video" playsinline loop controls></video>
+
+        <div class="modal-bottom">
+          <span id="modalCounter">1 / 10</span>
+          <a href="#contact" class="btn btn-cyan btn-sm" id="modalCta">Want a Reel Like This? →</a>
+        </div>
+      </div>
+
+      <button type="button" class="modal-nav modal-next" id="modalNext" aria-label="Next Reel">›</button>
+    </div>
+  </div>
+
+  <script src="reels-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

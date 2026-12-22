@@ -1,0 +1,228 @@
+// Parinaam Media — Interactive Reels Portfolio & Black Agency Script
+
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Year
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  // 2. Mobile drawer
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (menuBtn && mobileDrawer) {
+    menuBtn.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // 3. Hero showreel sound toggle
+  const heroVideo = document.getElementById('heroVideo');
+  const heroSoundBtn = document.getElementById('heroSoundBtn');
+  if (heroVideo && heroSoundBtn) {
+    heroSoundBtn.addEventListener('click', () => {
+      heroVideo.muted = !heroVideo.muted;
+      heroSoundBtn.textContent = heroVideo.muted ? '🔇 Sound Off' : '🔊 Sound On';
+      heroVideo.play().catch(() => {});
+    });
+  }
+
+  // 4. Render 10–20 Working Vertical Reels from reels-data.js
+  const allReels = Array.isArray(window.PARINAAM_REELS) ? window.PARINAAM_REELS : [];
+  const reelsGrid = document.getElementById('reelsGrid');
+  const reelFilters = document.getElementById('reelFilters');
+  let activeList = [...allReels];
+  let currentModalIdx = 0;
+
+  const modal = document.getElementById('reelModal');
+  const modalVideo = document.getElementById('modalVideo');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalTag = document.getElementById('modalTag');
+  const modalCounter = document.getElementById('modalCounter');
+  const modalMuteBtn = document.getElementById('modalMuteBtn');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalPrev = document.getElementById('modalPrev');
+  const modalNext = document.getElementById('modalNext');
+  const modalCta = document.getElementById('modalCta');
+
+  const openModal = (index) => {
+    if (!modal || !modalVideo || !activeList.length) return;
+    currentModalIdx = (index + activeList.length) % activeList.length;
+    const item = activeList[currentModalIdx];
+
+    // Pause hero video while watching modal
+    if (heroVideo) heroVideo.pause();
+
+    modalTag.textContent = `${item.tag.toUpperCase()} · ${item.metric}`;
+    modalTitle.textContent = item.title;
+    modalCounter.textContent = `${currentModalIdx + 1} / ${activeList.length}`;
+    modalVideo.src = item.src;
+    modalVideo.muted = false;
+    modalMuteBtn.textContent = '🔊 Sound On';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+
+    modalVideo.play().catch(() => {
+      // Fallback if browser blocks unmuted play
+      modalVideo.muted = true;
+      modalMuteBtn.textContent = '🔇 Muted';
+      modalVideo.play().catch(() => {});
+    });
+  };
+
+  const closeModal = () => {
+    if (!modal || !modalVideo) return;
+    modalVideo.pause();
+    modalVideo.removeAttribute('src');
+    modalVideo.load();
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (heroVideo) heroVideo.play().catch(() => {});
+  };
+
+  const renderReels = (category = 'all') => {
+    if (!reelsGrid) return;
+    activeList = category === 'all'
+      ? [...allReels]
+      : allReels.filter((r) => r.category === category);
+
+    reelsGrid.innerHTML = '';
+
+    activeList.forEach((reel, idx) => {
+      const card = document.createElement('article');
+      card.className = 'reel-card';
+      card.innerHTML = `
+        <video src="${reel.src}" muted loop playsinline preload="metadata"></video>
+        <div class="reel-top">
+          <span class="reel-tag">${reel.tag}</span>
+          <span class="reel-metric">${reel.metric}</span>
+        </div>
+        <div class="reel-play-icon" aria-hidden="true">▶</div>
+        <div class="reel-footer">
+          <h3>${reel.title}</h3>
+        </div>
+      `;
+
+      const vid = card.querySelector('video');
+      card.addEventListener('mouseenter', () => {
+        card.classList.add('playing');
+        vid.play().catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => {
+        card.classList.remove('playing');
+        vid.pause();
+        vid.currentTime = 0;
+      });
+      card.addEventListener('click', () => openModal(idx));
+
+      reelsGrid.appendChild(card);
+    });
+  };
+
+  if (reelFilters) {
+    reelFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.f-tab');
+      if (!btn) return;
+      reelFilters.querySelectorAll('.f-tab').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', String(b === btn));
+      });
+      renderReels(btn.dataset.cat);
+    });
+  }
+
+  renderReels('all');
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+  if (modalCta) modalCta.addEventListener('click', closeModal);
+  if (modalPrev) modalPrev.addEventListener('click', () => openModal(currentModalIdx - 1));
+  if (modalNext) modalNext.addEventListener('click', () => openModal(currentModalIdx + 1));
+  if (modalMuteBtn && modalVideo) {
+    modalMuteBtn.addEventListener('click', () => {
+      modalVideo.muted = !modalVideo.muted;
+      modalMuteBtn.textContent = modalVideo.muted ? '🔇 Muted' : '🔊 Sound On';
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') openModal(currentModalIdx - 1);
+    if (e.key === 'ArrowRight') openModal(currentModalIdx + 1);
+  });
+
+  // 5. Contact Form & Need Chips
+  const needChips = document.getElementById('needChips');
+  if (needChips) {
+    needChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('.n-chip');
+      if (!chip) return;
+      needChips.querySelectorAll('.n-chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+    });
+  }
+
+  const contactForm = document.getElementById('contactForm');
+  const formDone = document.getElementById('formDone');
+  const doneMsg = document.getElementById('doneMsg');
+  const copyBtn = document.getElementById('copyBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  let dmText = '';
+
+  if (contactForm && formDone) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fName = document.getElementById('fName');
+      const fBrand = document.getElementById('fBrand');
+      const fPhone = document.getElementById('fPhone');
+      const fType = document.getElementById('fType');
+
+      let ok = true;
+      [fName, fBrand, fPhone].forEach((inp) => {
+        const empty = !inp.value.trim();
+        inp.classList.toggle('err', empty);
+        if (empty) ok = false;
+      });
+      if (!ok) return;
+
+      const need = needChips?.querySelector('.n-chip.active')?.dataset.val || 'AI Shoots & Reels';
+      const type = fType.value.trim() || 'Textile Brand';
+
+      dmText =
+        `Hi Parinaam Media! I'm ${fName.value.trim()} from ${fBrand.value.trim()} (${type}). ` +
+        `Interested in: ${need}. WhatsApp: ${fPhone.value.trim()}.`;
+
+      doneMsg.textContent =
+        `Thanks ${fName.value.trim()}! Your brief for ${fBrand.value.trim()} is ready. Copy it below to DM @parinaammedia directly.`;
+
+      contactForm.hidden = true;
+      formDone.hidden = false;
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(dmText);
+          copyBtn.textContent = 'Copied! Paste in IG DM ✓';
+          setTimeout(() => { copyBtn.textContent = 'Copy Brief for IG DM'; }, 2400);
+        } catch {
+          copyBtn.textContent = 'Ready to DM @parinaammedia';
+        }
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        formDone.hidden = true;
+        contactForm.hidden = false;
+      });
+    }
+  }
+});
