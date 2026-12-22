@@ -36,6 +36,7 @@
 
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#work">Our Reels</a>
+        <a href="#catalog">Image Catalog</a>
         <a href="#about">About Us</a>
         <a href="#why-ai">Why AI?</a>
         <a href="#contact">Contact</a>
@@ -53,6 +54,7 @@
 
     <div class="mobile-drawer" id="mobileDrawer">
       <a href="#work">Our Reels</a>
+      <a href="#catalog">Image Catalog</a>
       <a href="#about">About Us</a>
       <a href="#why-ai">Why AI?</a>
       <a href="#contact">Contact</a>
@@ -181,8 +183,32 @@
       </div>
     </section>
 
+    <!-- STUDIO SHOOT IMAGE CATALOG -->
+    <section class="section section-elevated" id="catalog">
+      <div class="container">
+        <div class="sec-head-row">
+          <div>
+            <span class="sec-kicker">STUDIO SHOOT · IMAGE CATALOG</span>
+            <h2 class="sec-title">Studio-Grade Photos.<br /><span class="cyan-text">Zero Studio Rent.</span></h2>
+          </div>
+
+          <div class="reel-filters" id="catalogFilters" role="tablist" aria-label="Filter Image Catalog">
+            <button class="f-tab active" data-cat="all" role="tab" aria-selected="true">All Shots (8)</button>
+            <button class="f-tab" data-cat="saree" role="tab" aria-selected="false">Saree &amp; Ethnic</button>
+            <button class="f-tab" data-cat="editorial" role="tab" aria-selected="false">Studio Editorial</button>
+            <button class="f-tab" data-cat="fabric" role="tab" aria-selected="false">Fabric &amp; Silk</button>
+          </div>
+        </div>
+
+        <p class="reels-hint">Click any studio photo to inspect full-resolution lookbook quality</p>
+
+        <!-- Dynamically populated from catalog-data.js -->
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
     <!-- ABOUT US: Who Is Parinaam Media? -->
-    <section class="section section-elevated" id="about">
+    <section class="section" id="about">
       <div class="container">
         <div class="about-grid">
           <div class="about-left">
@@ -230,7 +256,7 @@
     </section>
 
     <!-- WHY DO A SHOOT WHEN AI CAN DO IT ALL? -->
-    <section class="section" id="why-ai">
+    <section class="section section-elevated" id="why-ai">
       <div class="container">
         <div class="sec-head-center">
           <span class="sec-kicker">WHY PAY LAKHS FOR SHOOTS?</span>
@@ -265,7 +291,7 @@
     </section>
 
     <!-- CONTACT / FREE AUDIT CTA -->
-    <section class="section section-elevated" id="contact">
+    <section class="section" id="contact">
       <div class="container contact-grid">
         <div class="contact-left">
           <span class="sec-kicker">LET’S GROW YOUR TEXTILE BRAND</span>
@@ -383,7 +409,37 @@
     </div>
   </div>
 
+  <!-- Fullscreen Studio Photo Lightbox Modal -->
+  <div class="reel-modal" id="photoModal" hidden aria-modal="true" role="dialog" aria-label="Studio Photo Viewer">
+    <div class="modal-backdrop" id="photoBackdrop"></div>
+    <div class="modal-shell">
+      <button type="button" class="modal-nav modal-prev" id="photoPrev" aria-label="Previous Photo">‹</button>
+
+      <div class="modal-player photo-modal-box">
+        <div class="modal-top">
+          <div>
+            <span class="modal-tag" id="photoTag">STUDIO SHOOT</span>
+            <strong id="photoTitle">Photo Title</strong>
+          </div>
+          <div class="modal-controls">
+            <button type="button" class="m-btn m-close" id="photoCloseBtn" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <img id="photoImg" class="modal-photo" src="" alt="" />
+
+        <div class="modal-bottom">
+          <span id="photoCounter">1 / 8</span>
+          <a href="#contact" class="btn btn-cyan btn-sm" id="photoCta">Book This Look →</a>
+        </div>
+      </div>
+
+      <button type="button" class="modal-nav modal-next" id="photoNext" aria-label="Next Photo">›</button>
+    </div>
+  </div>
+
   <script src="reels-data.js"></script>
+  <script src="catalog-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

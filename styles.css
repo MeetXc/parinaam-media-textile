@@ -710,6 +710,101 @@ button {
 }
 
 /* ==========================================================================
+   STUDIO SHOOT IMAGE CATALOG GRID
+   ========================================================================== */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.catalog-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.catalog-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+  box-shadow: 0 24px 50px rgba(0, 180, 255, 0.22);
+}
+
+.catalog-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.catalog-card:hover img {
+  transform: scale(1.06);
+}
+
+.catalog-zoom {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.catalog-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 44px 14px 14px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.92) 78%);
+  pointer-events: none;
+}
+
+.catalog-caption span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.catalog-caption h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--white);
+}
+
+.photo-modal-box {
+  width: min(460px, 90vw);
+}
+
+.modal-photo {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #000000;
+  display: block;
+}
+
+/* ==========================================================================
    About Us
    ========================================================================== */
 .about-grid {
@@ -1202,7 +1297,8 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .reels-grid {
+  .reels-grid,
+  .catalog-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -1265,9 +1361,14 @@ button {
     padding: 72px 0;
   }
 
-  .reels-grid {
+  .reels-grid,
+  .catalog-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+
+  .catalog-caption h3 {
+    font-size: 0.82rem;
   }
 
   .reel-metric {

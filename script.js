@@ -152,11 +152,101 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('keydown', (e) => {
-    if (!modal || modal.hidden) return;
-    if (e.key === 'Escape') closeModal();
-    if (e.key === 'ArrowLeft') openModal(currentModalIdx - 1);
-    if (e.key === 'ArrowRight') openModal(currentModalIdx + 1);
+    if (modal && !modal.hidden) {
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') openModal(currentModalIdx - 1);
+      if (e.key === 'ArrowRight') openModal(currentModalIdx + 1);
+    }
+    if (photoModal && !photoModal.hidden) {
+      if (e.key === 'Escape') closePhotoModal();
+      if (e.key === 'ArrowLeft') openPhotoModal(currentPhotoIdx - 1);
+      if (e.key === 'ArrowRight') openPhotoModal(currentPhotoIdx + 1);
+    }
   });
+
+  // 4b. Studio Shoot Image Catalog & Lightbox Modal
+  const allPhotos = Array.isArray(window.PARINAAM_CATALOG) ? window.PARINAAM_CATALOG : [];
+  const catalogGrid = document.getElementById('catalogGrid');
+  const catalogFilters = document.getElementById('catalogFilters');
+  let activePhotos = [...allPhotos];
+  let currentPhotoIdx = 0;
+
+  const photoModal = document.getElementById('photoModal');
+  const photoBackdrop = document.getElementById('photoBackdrop');
+  const photoImg = document.getElementById('photoImg');
+  const photoTag = document.getElementById('photoTag');
+  const photoTitle = document.getElementById('photoTitle');
+  const photoCounter = document.getElementById('photoCounter');
+  const photoCloseBtn = document.getElementById('photoCloseBtn');
+  const photoPrev = document.getElementById('photoPrev');
+  const photoNext = document.getElementById('photoNext');
+  const photoCta = document.getElementById('photoCta');
+
+  const openPhotoModal = (index) => {
+    if (!photoModal || !photoImg || !activePhotos.length) return;
+    currentPhotoIdx = (index + activePhotos.length) % activePhotos.length;
+    const item = activePhotos[currentPhotoIdx];
+    photoTag.textContent = `${item.tag.toUpperCase()} · ${item.detail}`;
+    photoTitle.textContent = item.title;
+    photoCounter.textContent = `${currentPhotoIdx + 1} / ${activePhotos.length}`;
+    photoImg.src = item.src;
+    photoImg.alt = item.title;
+    photoModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closePhotoModal = () => {
+    if (!photoModal) return;
+    photoModal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  const renderCatalog = (category = 'all') => {
+    if (!catalogGrid) return;
+    activePhotos = category === 'all'
+      ? [...allPhotos]
+      : allPhotos.filter((p) => p.category === category);
+
+    catalogGrid.innerHTML = '';
+
+    activePhotos.forEach((photo, idx) => {
+      const card = document.createElement('article');
+      card.className = 'catalog-card';
+      card.innerHTML = `
+        <img src="${photo.src}" alt="${photo.title}" loading="lazy" />
+        <div class="reel-top">
+          <span class="reel-tag">${photo.tag}</span>
+        </div>
+        <span class="catalog-zoom" aria-hidden="true">⤢</span>
+        <div class="catalog-caption">
+          <span>${photo.detail}</span>
+          <h3>${photo.title}</h3>
+        </div>
+      `;
+      card.addEventListener('click', () => openPhotoModal(idx));
+      catalogGrid.appendChild(card);
+    });
+  };
+
+  if (catalogFilters) {
+    catalogFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.f-tab');
+      if (!btn) return;
+      catalogFilters.querySelectorAll('.f-tab').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-selected', String(b === btn));
+      });
+      renderCatalog(btn.dataset.cat);
+    });
+  }
+
+  renderCatalog('all');
+
+  if (photoCloseBtn) photoCloseBtn.addEventListener('click', closePhotoModal);
+  if (photoBackdrop) photoBackdrop.addEventListener('click', closePhotoModal);
+  if (photoCta) photoCta.addEventListener('click', closePhotoModal);
+  if (photoPrev) photoPrev.addEventListener('click', () => openPhotoModal(currentPhotoIdx - 1));
+  if (photoNext) photoNext.addEventListener('click', () => openPhotoModal(currentPhotoIdx + 1));
 
   // 5. Contact Form & Need Chips
   const needChips = document.getElementById('needChips');
