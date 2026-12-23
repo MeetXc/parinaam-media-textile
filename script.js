@@ -371,10 +371,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (!ok) return;
 
+      const rawPhone = fPhone.value.trim();
       const payload = {
         name: fName.value.trim(),
         brand: fBrand.value.trim(),
-        phone: fPhone.value.trim(),
+        phone: rawPhone.startsWith('+') ? `'${rawPhone}` : rawPhone,
         businessType: fType.value.trim() || 'Textile Brand',
         service: needChips?.querySelector('.n-chip.active')?.dataset.val || 'AI Shoots & Reels',
       };
@@ -404,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       dmText =
         `Hi Parinaam Media! I'm ${payload.name} from ${payload.brand} (${payload.businessType}). ` +
-        `Interested in: ${payload.service}. WhatsApp: ${payload.phone}.`;
+        `Interested in: ${payload.service}. WhatsApp: ${rawPhone}.`;
 
       doneMsg.textContent =
         `Thanks ${payload.name}! Your enquiry for ${payload.brand} has been saved. You can also message us directly on WhatsApp (+91 93279 81706) for a faster reply.`;
