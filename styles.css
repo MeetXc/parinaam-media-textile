@@ -767,17 +767,70 @@ button {
   position: absolute;
   top: 12px;
   right: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.68rem;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.slide-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
   width: 34px;
   height: 34px;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(8px);
   color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 1.25rem;
+  line-height: 1;
   display: grid;
   place-items: center;
-  font-size: 0.85rem;
-  pointer-events: none;
+  transition: background-color var(--ease), color var(--ease), transform var(--ease);
+}
+
+.slide-arrow:hover {
+  background: var(--cyan);
+  color: #020810;
+  border-color: var(--cyan);
+}
+
+.slide-prev {
+  left: 10px;
+}
+
+.slide-next {
+  right: 10px;
+}
+
+.slide-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  pointer-events: auto;
+}
+
+.s-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.s-dot.active {
+  width: 18px;
+  background: var(--cyan);
 }
 
 .catalog-caption {

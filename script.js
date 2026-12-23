@@ -177,17 +177,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (photoModal && !photoModal.hidden) {
       if (e.key === 'Escape') closePhotoModal();
-      if (e.key === 'ArrowLeft') openPhotoModal(currentPhotoIdx - 1);
-      if (e.key === 'ArrowRight') openPhotoModal(currentPhotoIdx + 1);
+      if (e.key === 'ArrowLeft') showPhotoSlide(currentSlideIdx - 1);
+      if (e.key === 'ArrowRight') showPhotoSlide(currentSlideIdx + 1);
     }
   });
 
-  // 4b. Studio Shoot Image Catalog & Lightbox Modal
-  const allPhotos = Array.isArray(window.PARINAAM_CATALOG) ? window.PARINAAM_CATALOG : [];
+  // 4b. Studio Shoot Image Catalog — Grouped Same-Design Sliding Cards + Lightbox
+  const allDesigns = Array.isArray(window.PARINAAM_CATALOG) ? window.PARINAAM_CATALOG : [];
   const catalogGrid = document.getElementById('catalogGrid');
   const catalogFilters = document.getElementById('catalogFilters');
-  let activePhotos = [...allPhotos];
-  let currentPhotoIdx = 0;
+  let activeDesign = null;
+  let currentSlideIdx = 0;
 
   const photoModal = document.getElementById('photoModal');
   const photoBackdrop = document.getElementById('photoBackdrop');
@@ -200,15 +200,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const photoNext = document.getElementById('photoNext');
   const photoCta = document.getElementById('photoCta');
 
-  const openPhotoModal = (index) => {
-    if (!photoModal || !photoImg || !activePhotos.length) return;
-    currentPhotoIdx = (index + activePhotos.length) % activePhotos.length;
-    const item = activePhotos[currentPhotoIdx];
-    photoTag.textContent = `${item.tag.toUpperCase()} · ${item.detail}`;
-    photoTitle.textContent = item.title;
-    photoCounter.textContent = `${currentPhotoIdx + 1} / ${activePhotos.length}`;
-    photoImg.src = item.src;
-    photoImg.alt = item.title;
+  const showPhotoSlide = (index) => {
+    if (!photoModal || !photoImg || !activeDesign || !activeDesign.images.length) return;
+    const imgs = activeDesign.images;
+    currentSlideIdx = (index + imgs.length) % imgs.length;
+    photoTag.textContent = `${activeDesign.tag.toUpperCase()} · ${activeDesign.detail}`;
+    photoTitle.textContent = activeDesign.title;
+    photoCounter.textContent = `${currentSlideIdx + 1} / ${imgs.length}`;
+    photoImg.src = imgs[currentSlideIdx];
+    photoImg.alt = `${activeDesign.title} — View ${currentSlideIdx + 1}`;
+  };
+
+  const openPhotoModal = (design, startIdx = 0) => {
+    activeDesign = design;
+    showPhotoSlide(startIdx);
     photoModal.hidden = false;
     document.body.style.overflow = 'hidden';
   };
@@ -221,27 +226,88 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const renderCatalog = (category = 'all') => {
     if (!catalogGrid) return;
-    activePhotos = category === 'all'
-      ? [...allPhotos]
-      : allPhotos.filter((p) => p.category === category);
+    const filtered = category === 'all'
+      ? [...allDesigns]
+      : allDesigns.filter((d) => d.category === category);
 
     catalogGrid.innerHTML = '';
 
-    activePhotos.forEach((photo, idx) => {
+    filtered.forEach((design) => {
+      const imgs = design.images || [];
+      if (!imgs.length) return;
+      let slide = 0;
+
       const card = document.createElement('article');
       card.className = 'catalog-card';
       card.innerHTML = `
-        <img src="${photo.src}" alt="${photo.title}" loading="lazy" />
+        <img src="${imgs[0]}" alt="${design.title}" loading="lazy" />
         <div class="reel-top">
-          <span class="reel-tag">${photo.tag}</span>
+          <span class="reel-tag">${design.tag}</span>
         </div>
-        <span class="catalog-zoom" aria-hidden="true">⤢</span>
+        <span class="catalog-zoom">1 / ${imgs.length}</span>
+        ${imgs.length > 1 ? `
+          <button type="button" class="slide-arrow slide-prev" aria-label="Previous angle">‹</button>
+          <button type="button" class="slide-arrow slide-next" aria-label="Next angle">›</button>
+        ` : ''}
         <div class="catalog-caption">
-          <span>${photo.detail}</span>
-          <h3>${photo.title}</h3>
+          <span>${design.detail}</span>
+          <h3>${design.title}</h3>
+          ${imgs.length > 1 ? `<div class="slide-dots">${imgs.map((_, i) => `<button type="button" class="s-dot${i === 0 ? ' active' : ''}" data-i="${i}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>` : ''}
         </div>
       `;
-      card.addEventListener('click', () => openPhotoModal(idx));
+
+      const imgEl = card.querySelector('img');
+      const countEl = card.querySelector('.catalog-zoom');
+      const dots = card.querySelectorAll('.s-dot');
+
+      const goToSlide = (nextIdx) => {
+        slide = (nextIdx + imgs.length) % imgs.length;
+        imgEl.src = imgs[slide];
+        countEl.textContent = `${slide + 1} / ${imgs.length}`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === slide));
+      };
+
+      const prevBtn = card.querySelector('.slide-prev');
+      const nextBtn = card.querySelector('.slide-next');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(slide - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(slide + 1);
+        });
+      }
+      dots.forEach((dot) => {
+        dot.addEventListener('click', (e) => {
+          e.stopPropagation();
+          goToSlide(Number(dot.dataset.i));
+        });
+      });
+
+      // Touch swipe support on mobile phones
+      let startX = 0;
+      let swiped = false;
+      card.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        swiped = false;
+      }, { passive: true });
+      card.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 36 && imgs.length > 1) {
+          swiped = true;
+          goToSlide(dx < 0 ? slide + 1 : slide - 1);
+        }
+      }, { passive: true });
+
+      card.addEventListener('click', () => {
+        if (swiped) { swiped = false; return; }
+        openPhotoModal(design, slide);
+      });
+
       catalogGrid.appendChild(card);
     });
   };
@@ -263,8 +329,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (photoCloseBtn) photoCloseBtn.addEventListener('click', closePhotoModal);
   if (photoBackdrop) photoBackdrop.addEventListener('click', closePhotoModal);
   if (photoCta) photoCta.addEventListener('click', closePhotoModal);
-  if (photoPrev) photoPrev.addEventListener('click', () => openPhotoModal(currentPhotoIdx - 1));
-  if (photoNext) photoNext.addEventListener('click', () => openPhotoModal(currentPhotoIdx + 1));
+  if (photoPrev) photoPrev.addEventListener('click', () => showPhotoSlide(currentSlideIdx - 1));
+  if (photoNext) photoNext.addEventListener('click', () => showPhotoSlide(currentSlideIdx + 1));
 
   // 5. Contact Form & Need Chips
   const needChips = document.getElementById('needChips');
