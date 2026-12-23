@@ -1070,6 +1070,42 @@ button {
   border-color: var(--cyan);
 }
 
+.d-link-wa {
+  border-color: rgba(37, 211, 102, 0.35);
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.12) 0%, var(--card) 70%);
+}
+
+.d-link-wa:hover {
+  border-color: #25D366;
+}
+
+.d-link-wa span {
+  color: #25D366;
+}
+
+.wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #25D366;
+  color: #03150A;
+  font-size: 0.86rem;
+  font-weight: 800;
+  box-shadow: 0 12px 32px rgba(37, 211, 102, 0.38);
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.wa-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(37, 211, 102, 0.52);
+}
+
 .d-link span {
   color: var(--cyan);
   font-weight: 700;

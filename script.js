@@ -346,6 +346,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactForm = document.getElementById('contactForm');
   const formDone = document.getElementById('formDone');
   const doneMsg = document.getElementById('doneMsg');
+  const waSendBtn = document.getElementById('waSendBtn');
   const copyBtn = document.getElementById('copyBtn');
   const resetBtn = document.getElementById('resetBtn');
   let dmText = '';
@@ -374,7 +375,11 @@ document.addEventListener('DOMContentLoaded', () => {
         `Interested in: ${need}. WhatsApp: ${fPhone.value.trim()}.`;
 
       doneMsg.textContent =
-        `Thanks ${fName.value.trim()}! Your brief for ${fBrand.value.trim()} is ready. Copy it below to DM @parinaammedia directly.`;
+        `Thanks ${fName.value.trim()}! Tap below to send your brief for ${fBrand.value.trim()} directly to Parinaam Media on WhatsApp (+91 93279 81706).`;
+
+      if (waSendBtn) {
+        waSendBtn.href = `https://wa.me/919327981706?text=${encodeURIComponent(dmText)}`;
+      }
 
       contactForm.hidden = true;
       formDone.hidden = false;
@@ -384,10 +389,10 @@ document.addEventListener('DOMContentLoaded', () => {
       copyBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(dmText);
-          copyBtn.textContent = 'Copied! Paste in IG DM ✓';
-          setTimeout(() => { copyBtn.textContent = 'Copy Brief for IG DM'; }, 2400);
+          copyBtn.textContent = 'Brief Copied ✓';
+          setTimeout(() => { copyBtn.textContent = 'Copy Brief'; }, 2400);
         } catch {
-          copyBtn.textContent = 'Ready to DM @parinaammedia';
+          copyBtn.textContent = 'Ready to send';
         }
       });
     }
