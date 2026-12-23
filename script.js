@@ -95,10 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
     reelsGrid.innerHTML = '';
 
     activeList.forEach((reel, idx) => {
+      const posterSrc = reel.src.replace(/^reels\/(.+)\.mp4$/i, 'reels/posters/$1.jpg');
       const card = document.createElement('article');
       card.className = 'reel-card';
       card.innerHTML = `
-        <video src="${reel.src}" muted loop playsinline preload="metadata"></video>
+        <img class="reel-poster" src="${posterSrc}" alt="${reel.title}" loading="lazy" />
         <div class="reel-top">
           <span class="reel-tag">${reel.tag}</span>
           <span class="reel-metric">${reel.metric}</span>
@@ -109,16 +110,33 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      const vid = card.querySelector('video');
-      card.addEventListener('mouseenter', () => {
-        card.classList.add('playing');
-        vid.play().catch(() => {});
-      });
-      card.addEventListener('mouseleave', () => {
-        card.classList.remove('playing');
-        vid.pause();
-        vid.currentTime = 0;
-      });
+      // Only mount a hover preview <video> on desktop fine-pointer devices
+      // so mobile browsers never allocate 14 simultaneous video decoders.
+      let hoverVid = null;
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        card.addEventListener('mouseenter', () => {
+          if (!hoverVid) {
+            hoverVid = document.createElement('video');
+            hoverVid.src = reel.src;
+            hoverVid.muted = true;
+            hoverVid.loop = true;
+            hoverVid.playsInline = true;
+            card.insertBefore(hoverVid, card.querySelector('.reel-top'));
+          }
+          card.classList.add('playing');
+          hoverVid.play().catch(() => {});
+        });
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('playing');
+          if (hoverVid) {
+            hoverVid.pause();
+            hoverVid.removeAttribute('src');
+            hoverVid.load();
+            hoverVid.remove();
+            hoverVid = null;
+          }
+        });
+      }
       card.addEventListener('click', () => openModal(idx));
 
       reelsGrid.appendChild(card);
