@@ -5,7 +5,8 @@
 
 window.PARINAAM_REELS = [
   { id: 1,  title: 'Heritage Temple Saree Campaign', category: 'campaign', tag: 'AI Campaign',  metric: 'Zero Shoot Cost',  src: 'reels/Video-5017.mp4' },
-  { id: 2,  title: 'Flagship AI Textile Film 01',    category: 'campaign', tag: 'AI Campaign',  metric: 'Full Production',  src: 'reels/1222.mp4' },
+  { id: 2,  title: 'Luxury Saree AI Campaign',       category: 'campaign', tag: 'AI Campaign',  metric: 'New Drop',         src: 'reels/saree-1.mp4' },
+  { id: 3,  title: 'Flagship AI Textile Film 01',    category: 'campaign', tag: 'AI Campaign',  metric: 'Full Production',  src: 'reels/1222.mp4' },
   { id: 3,  title: 'Flagship AI Textile Film 02',    category: 'motion',   tag: 'Drape Motion', metric: 'Cinema Cut',       src: 'reels/1222(1).mp4' },
   { id: 4,  title: 'AI Textile Lookbook 04',         category: 'lookbook', tag: 'AI Lookbook',  metric: '48h Delivery',     src: 'reels/Video-1775.mp4' },
   { id: 5,  title: 'AI Drape & Motion 05',           category: 'motion',   tag: 'Drape Motion', metric: 'Exact Weave Lock', src: 'reels/Video-25553.mp4' },
