@@ -343,16 +343,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 5. Contact Form -> Google Sheet Webhook + WhatsApp Brief
+  const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyIK7JPRX6aEuZ9tGu_mVrDPm3ylSxWkS1Z7uTJ5wUE52CNJD5XowFHhMS9JA5ZtRs-/exec';
+
   const contactForm = document.getElementById('contactForm');
   const formDone = document.getElementById('formDone');
   const doneMsg = document.getElementById('doneMsg');
   const waSendBtn = document.getElementById('waSendBtn');
   const copyBtn = document.getElementById('copyBtn');
   const resetBtn = document.getElementById('resetBtn');
+  const submitBtn = contactForm ? contactForm.querySelector('button[type="submit"]') : null;
   let dmText = '';
 
   if (contactForm && formDone) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fName = document.getElementById('fName');
       const fBrand = document.getElementById('fBrand');
@@ -367,15 +371,43 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (!ok) return;
 
-      const need = needChips?.querySelector('.n-chip.active')?.dataset.val || 'AI Shoots & Reels';
-      const type = fType.value.trim() || 'Textile Brand';
+      const payload = {
+        name: fName.value.trim(),
+        brand: fBrand.value.trim(),
+        phone: fPhone.value.trim(),
+        businessType: fType.value.trim() || 'Textile Brand',
+        service: needChips?.querySelector('.n-chip.active')?.dataset.val || 'AI Shoots & Reels',
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving Enquiry...';
+      }
+
+      if (GOOGLE_SHEET_WEBHOOK_URL) {
+        try {
+          await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+          });
+        } catch (err) {
+          console.error('Sheet submit error:', err);
+        }
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Inquiry & Get Free AI Demo →';
+      }
 
       dmText =
-        `Hi Parinaam Media! I'm ${fName.value.trim()} from ${fBrand.value.trim()} (${type}). ` +
-        `Interested in: ${need}. WhatsApp: ${fPhone.value.trim()}.`;
+        `Hi Parinaam Media! I'm ${payload.name} from ${payload.brand} (${payload.businessType}). ` +
+        `Interested in: ${payload.service}. WhatsApp: ${payload.phone}.`;
 
       doneMsg.textContent =
-        `Thanks ${fName.value.trim()}! Tap below to send your brief for ${fBrand.value.trim()} directly to Parinaam Media on WhatsApp (+91 93279 81706).`;
+        `Thanks ${payload.name}! Your enquiry for ${payload.brand} has been saved. You can also message us directly on WhatsApp (+91 93279 81706) for a faster reply.`;
 
       if (waSendBtn) {
         waSendBtn.href = `https://wa.me/919327981706?text=${encodeURIComponent(dmText)}`;
